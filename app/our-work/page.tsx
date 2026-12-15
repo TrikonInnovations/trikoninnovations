@@ -11,42 +11,20 @@ export default function OurWorkPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
           <div className="max-w-3xl space-y-6">
             <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-              Selected Work · Products We Build
+              Our Work · Featured Product
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-neutral-950">
-              Intelligent systems and enterprise platforms built for clarity.
+              Digital products crafted with engineering precision.
             </h1>
             <p className="text-lg text-neutral-600 leading-relaxed">
-              From citation-backed RAG AI assistants to full-scale enterprise
-              ERP—every product is engineered for security, speed, and everyday
-              usability.
+              Explore our flagship platform built for speed, reliability, and
+              everyday usability.
             </p>
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm text-neutral-600">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-neutral-950 block mb-1">
-                01 · AI &amp; Retrieval
-              </span>
-              RAG &amp; LLM-powered intelligence grounded in your private data.
-            </div>
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-neutral-950 block mb-1">
-                02 · Security
-              </span>
-              Enterprise-grade access controls, audit trails, and compliance.
-            </div>
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-neutral-950 block mb-1">
-                03 · Scale
-              </span>
-              Modular architectures designed to grow with your team.
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Catalog */}
+      {/* Featured Product */}
       <WorkCatalog />
 
       {/* Bottom CTA */}
@@ -60,8 +38,8 @@ export default function OurWorkPage() {
               Need something tailored to your workflows?
             </h2>
             <p className="text-neutral-600">
-              We build custom RAG solutions and enterprise applications around
-              how your organization actually operates.
+              We design and build custom web platforms, mobile apps, and
+              software around how your organization operates.
             </p>
           </div>
 
