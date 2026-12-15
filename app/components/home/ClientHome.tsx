@@ -8,7 +8,7 @@ import { getServiceCards } from "@/app/services/services-data";
 
 const selectedWork = {
   index: "01",
-  category: "COMMERCE · 3D STUDIO",
+  category: "IN-HOUSE PRODUCT · 3D STUDIO",
   title: "Flovo Tech",
   summary:
     "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting.",

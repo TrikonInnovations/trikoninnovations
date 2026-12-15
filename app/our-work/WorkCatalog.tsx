@@ -1,10 +1,9 @@
 import React from "react";
-import Link from "next/link";
 import { Box, ArrowUpRight, Check } from "lucide-react";
 
 const flovoTech = {
   id: "01",
-  tag: "COMMERCE · 3D STUDIO",
+  tag: "IN-HOUSE PRODUCT · 3D STUDIO",
   title: "Flovo Tech",
   description:
     "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting.",
@@ -70,12 +69,6 @@ export default function WorkCatalog() {
                   Visit {flovoTech.liveLabel}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <Link
-                  href="/contactus"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-6 py-3 text-sm font-medium text-neutral-900 hover:border-neutral-950 transition-colors"
-                >
-                  Build something similar
-                </Link>
               </div>
             </div>
           </div>

@@ -11,13 +11,13 @@ export default function OurWorkPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
           <div className="max-w-3xl space-y-6">
             <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-              Our Work · Featured Product
+              Our Work · In-House Product
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-neutral-950">
               Digital products crafted with engineering precision.
             </h1>
             <p className="text-lg text-neutral-600 leading-relaxed">
-              Explore our flagship platform built for speed, reliability, and
+              Explore our in-house platform built for speed, reliability, and
               everyday usability.
             </p>
           </div>
