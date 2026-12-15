@@ -1,190 +1,103 @@
 import React from "react";
-import { Mail, Phone, MapPin, Clock, MessageSquare, Send, User } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import ContactFormClient from "./ContactFormClient";
 
-function Page() {
-  const contactInfo = [
-    {
-      icon: <Mail className="h-6 w-6 text-blue-600" />,
-      title: "Email Us",
-      details: "info@trikoninnovations.com",
-      description: "Send us an email anytime",
-    },
-    {
-      icon: <Phone className="h-6 w-6 text-green-600" />,
-      title: "Call Us",
-      details: "+977-9704528366",
-      description: "Mon-Fri from 9am to 6pm",
-    },
-    {
-      icon: <MapPin className="h-6 w-6 text-purple-600" />,
-      title: "Visit Us",
-      details: "Gokarneshowr, Kathmandu",
-      description: "Attarkhel, Jorpati, Kathmandu",
-    },
-    {
-      icon: <Clock className="h-6 w-6 text-orange-600" />,
-      title: "Business Hours",
-      details: "Monday - Friday",
-      description: "9:00 AM - 6:00 PM EST",
-    },
-  ];
+const contactInfo = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: "info@trikoninnovations.com",
+    sub: "Send us an email anytime",
+    href: "mailto:info@trikoninnovations.com",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+977-9704528366",
+    sub: "Mon–Fri from 9am to 6pm",
+    href: "tel:+9779704528366",
+  },
+  {
+    icon: MapPin,
+    label: "Studio",
+    value: "Gokarneshowr, Kathmandu",
+    sub: "Attarkhel, Jorpati, Kathmandu",
+    href: undefined,
+  },
+  {
+    icon: Clock,
+    label: "Hours",
+    value: "Monday – Friday",
+    sub: "9:00 AM – 6:00 PM",
+    href: undefined,
+  },
+];
 
+export default function ContactUsPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
-      {/* Hero Section */}
-      <div className="text-center py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center mb-6">
-            <MessageSquare className="h-16 w-16 text-blue-600 mr-4" />
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900">
-              Get In Touch
+    <div className="bg-white text-neutral-950">
+      {/* Header */}
+      <section className="border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
+          <div className="max-w-3xl space-y-6">
+            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+              Contact Studio
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-neutral-950">
+              Let&apos;s build your next digital product together.
             </h1>
-          </div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to start your next project? We&apos;d love to hear from you.
-          </p>
-        </div>
-      </div>
-
-      {/* Contact Information Cards */}
-      <div className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactInfo.map((info, index) => (
-              <div
-                key={index}
-                className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
-              >
-                <div className="bg-gray-50 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
-                  {info.icon}
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {info.title}
-                </h3>
-                <p className="text-gray-800 font-medium mb-1">{info.details}</p>
-                <p className="text-gray-600 text-sm">{info.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Contact Form Section */}
-      <div className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Send Us a Message
-            </h2>
-            <p className="text-xl text-gray-600">
-              Fill out the form below and we&apos;ll get back to you within 24
-              hours
+            <p className="text-lg text-neutral-600 leading-relaxed">
+              Ready to start a project or explore how RAG AI and custom software
+              can help your team? Reach out directly.
             </p>
           </div>
+        </div>
+      </section>
 
-          {/* Contact Form */}
-          <div className="bg-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100">
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Full Name */}
-                <div className="relative">
-                  <label
-                    htmlFor="fullName"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Full Name *
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-                    <input
-                      type="text"
-                      id="fullName"
-                      name="fullName"
-                      required
-                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-black bg-white"
-                      placeholder="Enter your full name"
-                    />
+      {/* Main Split Section */}
+      <section className="bg-[#f7f7f5] py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Directory */}
+            <div className="lg:col-span-5 border border-neutral-200 rounded-2xl bg-white divide-y divide-neutral-200 overflow-hidden">
+              {contactInfo.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.label} className="p-6 sm:p-7 flex items-start gap-4">
+                    <div className="h-10 w-10 rounded-full border border-neutral-200 bg-[#f7f7f5] flex items-center justify-center text-neutral-900 flex-shrink-0">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 mb-1">
+                        {item.label}
+                      </p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="inline-flex items-center gap-1 text-base font-medium text-neutral-950 hover:text-blue-600 transition-colors break-all"
+                        >
+                          {item.value}
+                          <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 flex-shrink-0" />
+                        </a>
+                      ) : (
+                        <p className="text-base font-medium text-neutral-950">
+                          {item.value}
+                        </p>
+                      )}
+                      <p className="text-xs text-neutral-500 mt-1">{item.sub}</p>
+                    </div>
                   </div>
-                </div>
+                );
+              })}
+            </div>
 
-                {/* Email */}
-                <div className="relative">
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Email *
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-black bg-white"
-                      placeholder="Enter your email"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Address */}
-              <div className="relative">
-                <label
-                  htmlFor="address"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Address *
-                </label>
-                <div className="relative">
-                  <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-                  <input
-                    type="text"
-                    id="address"
-                    name="address"
-                    required
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-black bg-white"
-                    placeholder="Enter your address"
-                  />
-                </div>
-              </div>
-
-              {/* Description */}
-              <div className="relative">
-                <label
-                  htmlFor="description"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Project Description *
-                </label>
-                <div className="relative">
-                  <MessageSquare className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-                  <textarea
-                    id="description"
-                    name="description"
-                    required
-                    rows={4}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none text-black bg-white"
-                    placeholder="Tell us about your project or inquiry..."
-                  />
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full bg-black text-white py-4 px-6 rounded-lg font-medium hover:bg-gray-800 focus:ring-2 focus:ring-black focus:ring-offset-2 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 text-lg"
-              >
-                <Send className="h-5 w-5" />
-                Send Message
-              </button>
-            </form>
+            {/* Right Interactive Form */}
+            <div className="lg:col-span-7">
+              <ContactFormClient />
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
-
-export default Page;

@@ -2,147 +2,179 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Palette,
-  Smartphone,
+  Cpu,
   BarChart3,
+  Check,
 } from "lucide-react";
 import { getServiceCards } from "./services-data";
 
-function Page() {
+const specializedCapabilities = [
+  {
+    index: "01",
+    icon: Palette,
+    title: "Brand Identity",
+    description: "Logo systems, brand guidelines, and cohesive visual identity.",
+  },
+  {
+    index: "02",
+    icon: Cpu,
+    title: "RAG & AI Systems",
+    description: "Retrieval-augmented generation, semantic search, and LLM tools.",
+  },
+  {
+    index: "03",
+    icon: BarChart3,
+    title: "Business Analytics",
+    description: "Data pipelines, telemetry, and executive intelligence.",
+  },
+];
+
+export default function ServicesPage() {
   const services = getServiceCards();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Our Services
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We offer comprehensive digital solutions to help your business
-            thrive in the digital age. From concept to execution, we&apos;re
-            here to turn your vision into reality.
-          </p>
+    <div className="bg-white text-neutral-950">
+      {/* Header */}
+      <section className="border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
+          <div className="max-w-3xl space-y-6">
+            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+              Capabilities &amp; Services
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-neutral-950">
+              End-to-end digital capabilities from strategy to deployment.
+            </h1>
+            <p className="text-lg text-neutral-600 leading-relaxed">
+              We combine minimalist product design, web and mobile engineering,
+              and custom software architecture to help modern businesses launch
+              and scale.
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.slug}
-                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 overflow-hidden"
-              >
-                {/* Card Header */}
+      {/* Core Services Grid */}
+      <section className="border-b border-neutral-200 bg-[#f7f7f5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200 rounded-2xl overflow-hidden">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
                 <div
-                  className={`bg-gradient-to-r ${service.color} p-8 text-white`}
+                  key={service.slug}
+                  className="p-8 md:p-10 bg-white flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between mb-4">
-                    <Icon className="h-12 w-12 text-white" />
-                    <ArrowRight className="h-6 w-6 opacity-80" />
+                  <div>
+                    <div className="flex items-center justify-between mb-10">
+                      <span className="font-mono text-xs text-neutral-400">
+                        0{index + 1} / SERVICE
+                      </span>
+                      <div className="h-10 w-10 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-800">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                    </div>
+
+                    <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 mb-3">
+                      {service.title}
+                    </h2>
+                    <p className="text-sm text-neutral-600 leading-relaxed mb-8">
+                      {service.description}
+                    </p>
+
+                    <div className="border-t border-neutral-100 pt-6 mb-10">
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 mb-4">
+                        What we deliver
+                      </p>
+                      <ul className="space-y-3">
+                        {service.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-center gap-2.5 text-sm text-neutral-700"
+                          >
+                            <Check className="h-4 w-4 text-neutral-400 flex-shrink-0" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
-                  <p className="text-white/90 text-sm leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
 
-                {/* Card Body */}
-                <div className="p-8">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-4">
-                    What we offer:
-                  </h4>
-                  <ul className="space-y-3">
-                    {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start">
-                        <ArrowRight className="h-4 w-4 text-green-500 mt-1 mr-3 flex-shrink-0" />
-                        <span className="text-gray-700">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Card Footer */}
-                <div className="px-8 pb-8">
                   <Link
                     href={`/services/${service.slug}`}
-                    className={`block w-full bg-gradient-to-r ${service.color} text-white py-3 px-6 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-center`}
+                    className="group inline-flex items-center justify-between w-full rounded-full border border-neutral-300 px-5 py-3 text-sm font-medium text-neutral-950 hover:bg-neutral-950 hover:text-white hover:border-neutral-950 transition-colors"
                   >
-                    Learn More
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Explore {service.title}</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        {/* Additional Services Section */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Additional Services
-            </h2>
-            <p className="text-gray-600">
-              We also provide specialized solutions to meet your unique business
-              needs
+      {/* Specialized Capabilities */}
+      <section className="border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div className="max-w-2xl mb-12">
+            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-3">
+              Additional Expertise
             </p>
+            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-neutral-950">
+              Specialized support where your product needs it most.
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
-              <Palette className="h-10 w-10 text-blue-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Brand Identity
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Logo design, brand guidelines, and visual identity
-              </p>
-            </div>
-
-            <div className="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
-              <Smartphone className="h-10 w-10 text-green-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Mobile Development
-              </h3>
-              <p className="text-gray-600 text-sm">
-                iOS and Android app development
-              </p>
-            </div>
-
-            <div className="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
-              <BarChart3 className="h-10 w-10 text-purple-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Business Analytics
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Data analysis and business intelligence
-              </p>
-            </div>
+            {specializedCapabilities.map((cap) => {
+              const CapIcon = cap.icon;
+              return (
+                <div
+                  key={cap.title}
+                  className="border border-neutral-200 rounded-2xl p-8 bg-white"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="font-mono text-xs text-neutral-400">
+                      {cap.index}
+                    </span>
+                    <CapIcon className="h-5 w-5 text-neutral-800" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-neutral-950 mb-2">
+                    {cap.title}
+                  </h3>
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    {cap.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
+      </section>
 
-        {/* CTA Section */}
-        <div className="text-center mt-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Ready to Get Started?
-          </h2>
-          <p className="text-gray-600 mb-8">
-            Let&apos;s discuss how we can help transform your business with our
-            services
-          </p>
+      {/* CTA */}
+      <section className="bg-[#f7f7f5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-neutral-950 mb-3">
+              Ready to scope your next build?
+            </h2>
+            <p className="text-neutral-600">
+              Tell us about your timeline and objectives for a free technical
+              consultation.
+            </p>
+          </div>
           <Link
             href="/contactus"
-            className="inline-block bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-800 transition-colors text-lg"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 text-white px-7 py-3.5 text-sm font-medium hover:bg-neutral-800 transition-colors flex-shrink-0"
           >
             Get a Free Consultation
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
-
-export default Page;

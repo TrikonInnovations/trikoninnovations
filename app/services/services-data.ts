@@ -1,11 +1,16 @@
 import {
   Globe,
+  Layout,
   Code,
-  TrendingUp,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 
-export type ServiceSlug = "website-design" | "software-development" | "digital-marketing";
+export type ServiceSlug =
+  | "website-design"
+  | "web-app-development"
+  | "software-development"
+  | "mobile-app-development";
 
 export interface ServiceCard {
   slug: ServiceSlug;
@@ -34,15 +39,16 @@ export interface ServiceDetail {
 
 export const serviceSlugs: ServiceSlug[] = [
   "website-design",
+  "web-app-development",
   "software-development",
-  "digital-marketing",
+  "mobile-app-development",
 ];
 
 const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   "website-design": {
     slug: "website-design",
     title: "Website Design",
-    tagline: "Stunning, responsive websites that convert visitors into customers",
+    tagline: "Minimalist, responsive websites that convert visitors into customers",
     cardFeatures: [
       "Responsive Design",
       "User Experience (UX)",
@@ -51,24 +57,24 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       "Performance Optimization",
     ],
     heroDescription:
-      "We craft beautiful, fast, and user-focused websites that reflect your brand and drive real business results.",
+      "We craft fast, user-focused websites that reflect your brand with clarity and drive real business results.",
     fullDescription:
-      "Your website is often the first impression customers have of your business. We design and build responsive, accessible websites that look great on every device and are optimized for search engines and performance. From clean corporate sites to dynamic e-commerce platforms, we combine modern design trends with proven UX principles to create experiences that engage and convert.",
+      "Your website is often the first impression customers have of your business. We design and build responsive, accessible websites that look sharp on every device and are optimized for search engines and speed. From clean studio sites to custom storefronts, we combine modern design systems with proven UX principles.",
     whyChoose: [
       {
         title: "Mobile-first & responsive",
         description:
-          "Every layout is designed to look and perform perfectly on phones, tablets, and desktops.",
+          "Every layout is designed to look and perform cleanly on phones, tablets, and desktops.",
       },
       {
         title: "SEO & performance built in",
         description:
-          "Fast load times and semantic structure so your site ranks well and keeps users engaged.",
+          "Fast load times and semantic markup so your site ranks well and keeps visitors engaged.",
       },
       {
         title: "User experience (UX) focus",
         description:
-          "Intuitive navigation and clear calls-to-action so visitors find what they need and take the next step.",
+          "Intuitive navigation and clear calls-to-action so visitors find what they need quickly.",
       },
     ],
     process: [
@@ -82,63 +88,133 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         step: 2,
         title: "Design & prototyping",
         description:
-          "Wireframes and high-fidelity designs for your approval before any code is written.",
+          "Wireframes and high-fidelity designs for your approval before engineering begins.",
       },
       {
         step: 3,
         title: "Development & testing",
         description:
-          "We build with modern tech, test across devices, and ensure accessibility and speed.",
+          "We build with modern web standards, test across devices, and verify speed and accessibility.",
       },
       {
         step: 4,
         title: "Launch & support",
         description:
-          "Smooth go-live, basic training, and optional ongoing maintenance and updates.",
+          "Smooth go-live, training, and optional ongoing maintenance and updates.",
       },
     ],
     deliverables: [
-      "Responsive website (all devices)",
-      "SEO-friendly structure & meta",
-      "Performance optimization",
+      "Responsive website across all devices",
+      "SEO-friendly structure & metadata",
+      "Core Web Vitals performance tuning",
       "Content management setup (if needed)",
-      "Basic analytics integration",
+      "Analytics integration",
     ],
     ctaTitle: "Ready for a website that works as hard as you do?",
     ctaDescription: "Tell us about your project and we’ll outline a plan and timeline.",
     color: "from-blue-500 to-blue-600",
     icon: Globe,
   },
+  "web-app-development": {
+    slug: "web-app-development",
+    title: "Web App Development",
+    tagline: "Fast, interactive browser applications built for scale",
+    cardFeatures: [
+      "SaaS & Client Portals",
+      "Next.js & React Apps",
+      "Real-time Dashboards",
+      "Role-Based Access",
+      "Cloud Deployment",
+    ],
+    heroDescription:
+      "From customer-facing SaaS platforms to internal operational dashboards, we engineer resilient web applications.",
+    fullDescription:
+      "Modern businesses run in the browser. We architect and build full-stack web applications using React, Next.js, and TypeScript—combining crisp, responsive interfaces with reliable state management, authentication, and real-time data flows.",
+    whyChoose: [
+      {
+        title: "Modern full-stack architecture",
+        description:
+          "Built on proven web frameworks for fast rendering, clean routing, and predictable scaling.",
+      },
+      {
+        title: "Interactive & responsive UI",
+        description:
+          "Complex workflows, tables, and live dashboards engineered to feel effortless in the browser.",
+      },
+      {
+        title: "Production-grade reliability",
+        description:
+          "Type-safe codebases, automated testing, and secure authentication out of the box.",
+      },
+    ],
+    process: [
+      {
+        step: 1,
+        title: "Product scoping",
+        description:
+          "We define user roles, core workflows, and technical requirements for the web platform.",
+      },
+      {
+        step: 2,
+        title: "UI architecture",
+        description:
+          "Design systems and interactive prototypes tailored for data-heavy or multi-step flows.",
+      },
+      {
+        step: 3,
+        title: "Full-stack engineering",
+        description:
+          "Iterative sprints delivering frontend views, backend endpoints, and integrations.",
+      },
+      {
+        step: 4,
+        title: "Deploy & monitor",
+        description:
+          "Zero-downtime cloud deployment, telemetry setup, and ongoing iteration.",
+      },
+    ],
+    deliverables: [
+      "Full-stack Next.js / React web application",
+      "Authentication & role-based permissions",
+      "Interactive dashboards & reporting views",
+      "Automated CI/CD deployment pipeline",
+      "Technical documentation & handover",
+    ],
+    ctaTitle: "Building a web platform or customer portal?",
+    ctaDescription: "Share your product goals and we’ll map out the web architecture.",
+    color: "from-indigo-500 to-blue-600",
+    icon: Layout,
+  },
   "software-development": {
     slug: "software-development",
     title: "Software Development",
-    tagline: "Custom software solutions built for your business",
+    tagline: "Custom enterprise systems, APIs, and RAG AI backends",
     cardFeatures: [
-      "Custom Applications",
-      "Web Applications",
-      "Mobile Apps",
+      "Enterprise ERP Systems",
+      "RAG & AI Pipelines",
       "API Development",
-      "Database Design",
+      "Database Architecture",
+      "System Integrations",
     ],
     heroDescription:
-      "From web and mobile apps to APIs and internal tools, we build reliable software that scales with you.",
+      "We engineer custom backend systems, enterprise software, APIs, and AI-powered pipelines tailored to your operations.",
     fullDescription:
-      "Off-the-shelf software rarely fits every workflow. We develop custom applications tailored to your processes, integrating with your existing systems when needed. Our team uses modern stacks and best practices to deliver secure, maintainable code—whether you need a customer-facing web app, an internal dashboard, or a mobile application for iOS and Android.",
+      "Off-the-shelf software rarely fits complex business logic. We design and build custom software systems—from ERP suites and procurement engines to retrieval-augmented generation (RAG) pipelines and high-throughput APIs—engineered for security, data integrity, and long-term maintainability.",
     whyChoose: [
       {
-        title: "Tailored to your workflow",
+        title: "Tailored to your operations",
         description:
-          "Features and flows designed around how your team actually works, not generic templates.",
+          "Business logic and integrations modeled around how your organization actually works.",
       },
       {
-        title: "Scalable architecture",
+        title: "Scalable data & API design",
         description:
-          "Built to grow with your business and handle more users and data over time.",
+          "Clean database schemas and resilient services built to handle growing workloads.",
       },
       {
         title: "Security & maintainability",
         description:
-          "Clean code, documentation, and security best practices so your product stays reliable.",
+          "Strict access controls, audit logging, and well-documented codebases.",
       },
     ],
     process: [
@@ -146,108 +222,108 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         step: 1,
         title: "Requirements & planning",
         description:
-          "We define scope, user stories, and technical approach so everyone is aligned.",
+          "We map domain rules, data models, and system boundaries so every stakeholder is aligned.",
       },
       {
         step: 2,
-        title: "Design & architecture",
+        title: "System architecture",
         description:
-          "UI/UX and system design so the product is intuitive and the tech stack is right.",
+          "Database design, API contracts, and infrastructure planning built for reliability.",
       },
       {
         step: 3,
-        title: "Development & iteration",
+        title: "Iterative engineering",
         description:
-          "Agile sprints with regular demos so you see progress and can adjust as we build.",
+          "Agile milestones with regular demos and integration testing.",
       },
       {
         step: 4,
         title: "Deploy & handover",
         description:
-          "We launch to your environment, train your team, and provide support and documentation.",
+          "Production rollout, team onboarding, and long-term support options.",
       },
     ],
     deliverables: [
-      "Custom web and/or mobile application",
-      "API development & integration",
-      "Database design & implementation",
-      "Documentation & handover",
-      "Post-launch support options",
+      "Custom enterprise software or ERP modules",
+      "REST / GraphQL API development & integration",
+      "Relational & vector database architecture",
+      "RAG & AI workflow integration",
+      "Documentation & post-launch support",
     ],
-    ctaTitle: "Have an idea for custom software?",
-    ctaDescription: "Share your requirements and we’ll propose a solution and roadmap.",
-    color: "from-green-500 to-green-600",
+    ctaTitle: "Need custom software built around your workflows?",
+    ctaDescription: "Share your requirements and we’ll propose a technical roadmap.",
+    color: "from-emerald-500 to-teal-600",
     icon: Code,
   },
-  "digital-marketing": {
-    slug: "digital-marketing",
-    title: "Digital Marketing",
-    tagline: "Grow your reach and turn audiences into customers",
+  "mobile-app-development": {
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
+    tagline: "Native and cross-platform iOS & Android experiences",
     cardFeatures: [
-      "Social Media Marketing",
-      "Content Marketing",
-      "SEO & SEM",
-      "Email Marketing",
-      "Analytics & Reporting",
+      "iOS & Android Apps",
+      "React Native & Flutter",
+      "Offline-First Sync",
+      "Push Notifications",
+      "App Store Deployment",
     ],
     heroDescription:
-      "Strategic digital marketing—from SEO and content to paid campaigns and analytics—to grow your online presence and revenue.",
+      "We design and build fast, intuitive mobile applications for iOS and Android that users rely on every day.",
     fullDescription:
-      "Being online isn’t enough; you need a clear strategy to be found and to convert. We help you grow through search optimization (SEO), content marketing, social media, email campaigns, and paid advertising—all backed by data. We focus on channels that fit your audience and goals, and we report in plain language so you always know what’s working.",
+      "Whether you are launching a consumer mobile product or equipping field teams with reliable mobile tools, we build native and cross-platform applications with smooth gestures, offline resilience, secure API sync, and end-to-end App Store and Google Play release management.",
     whyChoose: [
       {
-        title: "Strategy aligned to goals",
+        title: "Unified iOS & Android delivery",
         description:
-          "Campaigns and tactics chosen to hit your KPIs, whether that’s traffic, leads, or sales.",
+          "Native performance with efficient cross-platform or platform-specific engineering.",
       },
       {
-        title: "Data-driven decisions",
+        title: "Offline & low-connectivity ready",
         description:
-          "Analytics and reporting so we optimize continuously and you see real impact.",
+          "Smart local caching and background synchronization so workflows never stall.",
       },
       {
-        title: "Content that resonates",
+        title: "End-to-end store launch",
         description:
-          "Messaging and content that speak to your audience and support your brand.",
+          "From device testing and crash telemetry to App Store and Play Store compliance.",
       },
     ],
     process: [
       {
         step: 1,
-        title: "Audit & strategy",
+        title: "Mobile strategy",
         description:
-          "We review your current presence, competitors, and goals to build a clear plan.",
+          "We define core journeys, device capabilities, and platform architecture.",
       },
       {
         step: 2,
-        title: "Channel setup",
+        title: "Interactive prototyping",
         description:
-          "SEO, ads, social, and email configured and aligned with your brand and audience.",
+          "Touch-friendly UI/UX flows tested on real devices before full engineering.",
       },
       {
         step: 3,
-        title: "Content & campaigns",
+        title: "App engineering",
         description:
-          "Ongoing content and campaigns executed and optimized based on performance.",
+          "Building views, state sync, push notifications, and secure backend connections.",
       },
       {
         step: 4,
-        title: "Measure & optimize",
+        title: "Store release & updates",
         description:
-          "Regular reporting and iterations so we double down on what works.",
+          "App Store and Google Play submission, monitoring, and ongoing releases.",
       },
     ],
     deliverables: [
-      "SEO audit & ongoing optimization",
-      "Content strategy & creation",
-      "Social media management",
-      "Paid campaign setup & management",
-      "Analytics & performance reporting",
+      "iOS and Android mobile application",
+      "Backend API & push notification integration",
+      "Offline data caching & sync",
+      "App Store & Google Play release setup",
+      "Performance monitoring & documentation",
     ],
-    ctaTitle: "Ready to grow your digital presence?",
-    ctaDescription: "Tell us your goals and we’ll recommend a strategy and next steps.",
-    color: "from-purple-500 to-purple-600",
-    icon: TrendingUp,
+    ctaTitle: "Ready to launch your mobile app?",
+    ctaDescription: "Tell us about your iOS and Android goals and we’ll outline the build.",
+    color: "from-violet-500 to-purple-600",
+    icon: Smartphone,
   },
 };
 
