@@ -6,44 +6,20 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import ContactusForm from "../ContactusForm";
 import { getServiceCards } from "@/app/services/services-data";
 
-const selectedWork = [
-  {
-    index: "01",
-    category: "RAG · AI",
-    title: "RAG-Powered Knowledge Assistant",
-    summary:
-      "Enterprise search and Q&A grounded in private company documents with citation-backed answers.",
-    specs: ["Semantic Search", "Multi-source RAG", "Citation Engine"],
-    href: "/our-work",
-  },
-  {
-    index: "02",
-    category: "RAG · LLM",
-    title: "Smart Document Chat",
-    summary:
-      "Conversational interface for contracts, PDFs, and compliance runbooks with full audit trails.",
-    specs: ["PDF Ingestion", "Context-Aware AI", "Audit Trail"],
-    href: "/our-work",
-  },
-  {
-    index: "03",
-    category: "ERP · PLATFORM",
-    title: "Enterprise ERP Suite",
-    summary:
-      "Unified operations platform covering finance, inventory, procurement, HR, and manufacturing.",
-    specs: ["Finance & Payroll", "Supply Chain", "Compliance"],
-    href: "/our-work",
-  },
-  {
-    index: "04",
-    category: "ANALYTICS · BI",
-    title: "Unified Business Dashboard",
-    summary:
-      "Real-time KPI telemetry, sales intelligence, and role-based executive reporting.",
-    specs: ["Live Telemetry", "Custom Reports", "Role Access"],
-    href: "/our-work",
-  },
-];
+const selectedWork = {
+  index: "01",
+  category: "IN-HOUSE PRODUCT · 3D STUDIO",
+  title: "Flovo Tech",
+  summary:
+    "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting and live order tracking.",
+  specs: [
+    "Automated .STL & .3MF Quoting",
+    "Live Print & Order Tracking",
+    "Electronics & Robotics Store",
+    "Nationwide Dispatch",
+  ],
+  href: "https://flovotech.com/",
+};
 
 const approachSteps = [
   {
@@ -276,71 +252,72 @@ export default function ClientHome() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {selectedWork.map((item) => (
-              <Link
-                key={item.index}
-                href={item.href}
-                className="group bg-white border border-neutral-200 rounded-2xl p-8 hover:border-neutral-400 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  {/* Minimal Schematic Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#f7f7f5] border border-neutral-200 text-neutral-700">
-                      {item.category}
-                    </span>
-                    <span className="font-mono text-xs text-neutral-400">
-                      {item.index}
-                    </span>
-                  </div>
+          <a
+            href={selectedWork.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-white border border-neutral-200 rounded-2xl p-8 md:p-10 hover:border-neutral-400 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#f7f7f5] border border-neutral-200 text-neutral-700">
+                  {selectedWork.category}
+                </span>
+                <span className="font-mono text-xs text-neutral-400">
+                  {selectedWork.index}
+                </span>
+              </div>
 
-                  {/* Minimalist UI Blueprint Block */}
-                  <div className="mb-7 rounded-xl border border-neutral-200 bg-[#fafaf8] p-5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-neutral-300" />
-                        <span className="h-2 w-2 rounded-full bg-neutral-300" />
-                        <span className="h-2 w-2 rounded-full bg-neutral-300" />
-                      </div>
-                      <span className="font-mono text-[10px] text-neutral-400 uppercase">
-                        Production System
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="h-10 rounded-md bg-white border border-neutral-200/80 flex items-center px-3">
-                        <div className="h-1.5 w-10 rounded-full bg-neutral-200" />
-                      </div>
-                      <div className="col-span-2 h-10 rounded-md bg-white border border-neutral-200/80 flex items-center justify-between px-3">
-                        <div className="h-1.5 w-20 rounded-full bg-neutral-300" />
-                        <div className="h-2 w-2 rounded-full bg-blue-600" />
-                      </div>
-                    </div>
-                  </div>
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight text-neutral-950 mb-3 group-hover:text-blue-600 transition-colors">
+                  {selectedWork.title}
+                </h3>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  {selectedWork.summary}
+                </p>
+              </div>
 
-                  <h3 className="text-xl font-semibold tracking-tight text-neutral-950 mb-2 group-hover:text-blue-600 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed mb-6">
-                    {item.summary}
-                  </p>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-neutral-100">
+                <div className="flex flex-wrap gap-3">
+                  {selectedWork.specs.map((spec) => (
+                    <span
+                      key={spec}
+                      className="font-mono text-[11px] text-neutral-500"
+                    >
+                      {spec}
+                    </span>
+                  ))}
                 </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-neutral-100">
-                  <div className="flex flex-wrap gap-2">
-                    {item.specs.map((spec) => (
-                      <span
-                        key={spec}
-                        className="font-mono text-[11px] text-neutral-500"
-                      >
-                        {spec}
-                      </span>
-                    ))}
-                  </div>
+                <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-neutral-950">
+                  flovotech.com
                   <ArrowUpRight className="h-4 w-4 text-neutral-400 group-hover:text-neutral-950 transition-colors" />
+                </span>
+              </div>
+            </div>
+
+            {/* Minimalist UI Blueprint Block */}
+            <div className="lg:col-span-5 rounded-xl border border-neutral-200 bg-[#fafaf8] p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-neutral-300" />
+                  <span className="h-2 w-2 rounded-full bg-neutral-300" />
+                  <span className="h-2 w-2 rounded-full bg-neutral-300" />
                 </div>
-              </Link>
-            ))}
-          </div>
+                <span className="font-mono text-[10px] text-neutral-400 uppercase">
+                  flovotech.com
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="h-12 rounded-md bg-white border border-neutral-200/80 flex items-center px-3">
+                  <div className="h-1.5 w-10 rounded-full bg-neutral-200" />
+                </div>
+                <div className="col-span-2 h-12 rounded-md bg-white border border-neutral-200/80 flex items-center justify-between px-3">
+                  <div className="h-1.5 w-24 rounded-full bg-neutral-300" />
+                  <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                </div>
+              </div>
+            </div>
+          </a>
         </div>
       </section>
 
