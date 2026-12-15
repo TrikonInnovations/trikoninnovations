@@ -6,9 +6,10 @@ const flovoTech = {
   tag: "IN-HOUSE PRODUCT · 3D STUDIO",
   title: "Flovo Tech",
   description:
-    "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting.",
+    "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting and real-time order tracking.",
   features: [
     "Automated .STL & .3MF quoting",
+    "Live print queue & order tracking",
     "Electronics & robotics store",
     "Community 3D model catalog",
     "Nationwide dispatch across Nepal",
@@ -59,7 +60,7 @@ export default function WorkCatalog() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={flovoTech.liveUrl}
                   target="_blank"
@@ -68,6 +69,15 @@ export default function WorkCatalog() {
                 >
                   Visit {flovoTech.liveLabel}
                   <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://flovotech.com/print/track"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-6 py-3 text-sm font-medium text-neutral-900 hover:border-neutral-950 transition-colors"
+                >
+                  Track Print Order
+                  <ArrowUpRight className="h-4 w-4 text-neutral-500" />
                 </a>
               </div>
             </div>
@@ -114,10 +124,10 @@ export default function WorkCatalog() {
                   </div>
                   <div className="border border-neutral-200 rounded-lg p-3.5">
                     <div className="font-mono text-[10px] uppercase text-neutral-400">
-                      Logistics
+                      Order Tracking
                     </div>
                     <div className="text-xs font-medium text-neutral-900 mt-1">
-                      Kathmandu &amp; Nationwide
+                      Live Queue &amp; Dispatch
                     </div>
                   </div>
                 </div>

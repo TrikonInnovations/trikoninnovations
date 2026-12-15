@@ -11,9 +11,10 @@ const selectedWork = {
   category: "IN-HOUSE PRODUCT · 3D STUDIO",
   title: "Flovo Tech",
   summary:
-    "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting.",
+    "Integrated hardware storefront and on-demand 3D fabrication studio serving makers, creators, and engineers with instant .STL and .3MF print quoting and live order tracking.",
   specs: [
     "Automated .STL & .3MF Quoting",
+    "Live Print & Order Tracking",
     "Electronics & Robotics Store",
     "Nationwide Dispatch",
   ],
